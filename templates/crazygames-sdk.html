@@ -1,0 +1,21 @@
+<!-- CrazyGames SDK bootstrap (standalone build). No custom fullscreen
+     button, no Escape pause, midgame ads gated >= 180s. -->
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+<script>
+  let lastAdAt = Date.now();
+  async function initCrazyGames() {
+    await window.CrazyGames.SDK.init();
+    window.CrazyGames.SDK.game.loadingStart();
+    // ... load assets ...
+    window.CrazyGames.SDK.game.loadingStop();
+  }
+  function gameplayStart() { window.CrazyGames.SDK.game.gameplayStart(); }
+  function gameplayStop() { window.CrazyGames.SDK.game.gameplayStop(); }
+  function maybeMidgameAd() {
+    if (Date.now() - lastAdAt < 180000) return; // 3-minute gate
+    lastAdAt = Date.now();
+    window.CrazyGames.SDK.ad.requestAd('midgame', {
+      adStarted: () => {}, adFinished: () => {}, adError: () => {}
+    });
+  }
+</script>

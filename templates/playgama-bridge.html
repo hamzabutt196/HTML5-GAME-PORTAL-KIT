@@ -1,0 +1,13 @@
+<!-- Playgama Bridge v2 bootstrap. Load first in <head>; only external URL. -->
+<script src="https://bridge.playgama.com/v2/stable/playgama-bridge.js"></script>
+<script>
+  const bridge = window.bridge;
+  async function initPlaygama() {
+    await bridge.initialize();
+    bridge.platform.sendMessage('loading_progress', { progress: 100 });
+    bridge.platform.sendMessage('game_ready');
+  }
+  // Progress: use bridge.storage, not localStorage.
+  // Ads: bridge.advertisement.showInterstitial() with >= 60s spacing;
+  // grant rewarded rewards only on the rewarded callback.
+</script>
