@@ -16,6 +16,8 @@ before submitting.
 - `docs/playgama.md` — Bridge SDK integration and the qualification gates
   (plays / average session / ads per play) nobody mentions in tutorials
 - `docs/gamepix.md` — GamePix SDK lifecycle, distribution and review flow
+- `docs/session-design.md` — designing the 5+ minute session portals qualify on
+- `docs/ads.md` — ad intervals and rewarded-ad rules that avoid rejection
 - `docs/qc-checklist.md` — a four-engine QC gate: logic tests, visual frames
   at multiple sizes, asset validator, independent review
 - `templates/` — minimal SDK bootstrap snippets per portal
